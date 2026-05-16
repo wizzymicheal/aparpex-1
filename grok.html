@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartex | Premium Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --navy: #0a2540;
+            --gold: #d4af37;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(10, 37, 64, 0.65), rgba(10, 37, 64, 0.75)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .property-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .property-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .slide {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800">
+    <!-- HEADER -->
+    <header id="header" class="fixed-header bg-white border-b border-zinc-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#0a2540] rounded-2xl flex items-center justify-center text-white text-2xl font-bold">A</div>
+                <div>
+                    <span class="heading-font text-3xl font-bold tracking-tight text-[#0a2540]">Apartex</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#" onclick="showPage('home')" class="nav-link text-zinc-600 hover:text-[#0a2540]">Home</a>
+                <a href="#" onclick="showPage('properties')" class="nav-link text-zinc-600 hover:text-[#0a2540]">Properties</a>
+                <a href="#" onclick="showPage('contact')" class="nav-link text-zinc-600 hover:text-[#0a2540]">Contact</a>
+                <a href="#" onclick="showPage('help')" class="nav-link text-zinc-600 hover:text-[#0a2540]">Help</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button onclick="showPage('contact')" 
+                        class="px-6 py-2.5 bg-[#0a2540] hover:bg-[#0a2540]/90 text-white rounded-full text-sm font-semibold transition-colors">
+                    Get In Touch
+                </button>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-2xl text-zinc-700">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-white z-50 pt-20 px-6">
+        <div class="flex flex-col gap-6 text-lg font-medium">
+            <a href="#" onclick="showPage('home');toggleMobileMenu()" class="py-3 border-b">Home</a>
+            <a href="#" onclick="showPage('properties');toggleMobileMenu()" class="py-3 border-b">Properties</a>
+            <a href="#" onclick="showPage('contact');toggleMobileMenu()" class="py-3 border-b">Contact</a>
+            <a href="#" onclick="showPage('help');toggleMobileMenu()" class="py-3 border-b">Help</a>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page">
+        <!-- Hero -->
+        <section class="hero-bg h-screen flex items-center text-white pt-20">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-tight mb-6">
+                    Find Your<br>Perfect Home
+                </h1>
+                <p class="text-xl md:text-2xl max-w-lg mx-auto mb-10 text-white/90">
+                    Luxury apartments, villas &amp; homes across Cameroon and beyond.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('properties')" 
+                            class="px-10 py-4 bg-white text-[#0a2540] font-semibold rounded-full hover:bg-amber-50 transition-all text-lg">
+                        Browse Properties
+                    </button>
+                    <button onclick="showPage('contact')" 
+                            class="px-10 py-4 border-2 border-white font-semibold rounded-full hover:bg-white/10 transition-all text-lg">
+                        Schedule a Viewing
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Listings -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <span class="text-amber-600 font-medium">DISCOVER</span>
+                        <h2 class="heading-font text-5xl font-bold text-[#0a2540]">Featured Properties</h2>
+                    </div>
+                    <a href="#" onclick="showPage('properties')" class="text-[#0a2540] hover:underline flex items-center gap-2">
+                        View all <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 bg-zinc-100">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="heading-font text-5xl font-bold text-center mb-16 text-[#0a2540]">What Our Clients Say</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="flex gap-1 text-amber-400 mb-6">
+                            ★★★★☆
+                        </div>
+                        <p class="italic mb-8">"Apartex helped me find the perfect apartment in Douala within two weeks. Professional and trustworthy team."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-300 rounded-full"></div>
+                            <div>
+                                <p class="font-semibold">Marie Claire N.</p>
+                                <p class="text-sm text-zinc-500">Douala</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="flex gap-1 text-amber-400 mb-6">
+                            ★★★★★
+                        </div>
+                        <p class="italic mb-8">"The process was seamless. I now own my dream villa thanks to Apartex's excellent service."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-300 rounded-full"></div>
+                            <div>
+                                <p class="font-semibold">Jean Paul M.</p>
+                                <p class="text-sm text-zinc-500">Yaoundé</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="flex gap-1 text-amber-400 mb-6">
+                            ★★★★☆
+                        </div>
+                        <p class="italic mb-8">"Very responsive team. They understood exactly what I was looking for."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-300 rounded-full"></div>
+                            <div>
+                                <p class="font-semibold">Aisha Bello</p>
+                                <p class="text-sm text-zinc-500">Limbe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-24 bg-[#0a2540] text-white">
+            <div class="max-w-3xl mx-auto text-center px-6">
+                <h2 class="heading-font text-5xl font-bold mb-6">Ready to Find Your Dream Home?</h2>
+                <p class="text-xl mb-10">Our expert agents are here to help you every step of the way.</p>
+                <button onclick="showPage('contact')" 
+                        class="px-12 py-5 bg-amber-400 hover:bg-amber-300 text-[#0a2540] font-semibold text-lg rounded-full transition-colors">
+                    Contact Us Today
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- PROPERTIES PAGE -->
+    <div id="properties-page" class="page hidden">
+        <div class="pt-28 pb-12 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <h1 class="heading-font text-5xl font-bold text-center mb-4">Our Properties</h1>
+                <p class="text-center text-zinc-600 max-w-md mx-auto">Premium homes for rent and sale across Cameroon</p>
+                
+                <div class="flex justify-center gap-4 my-10">
+                    <button onclick="filterProperties('all')" class="active-filter px-6 py-2 rounded-full border font-medium">All</button>
+                    <button onclick="filterProperties('sale')" class="px-6 py-2 rounded-full border font-medium">For Sale</button>
+                    <button onclick="filterProperties('rent')" class="px-6 py-2 rounded-full border font-medium">For Rent</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="all-properties-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page hidden pt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Form -->
+                <div>
+                    <h1 class="heading-font text-5xl font-bold mb-8">Get In Touch</h1>
+                    <form id="contact-form" class="space-y-8">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="name" required
+                                   class="w-full px-6 py-4 border border-zinc-300 rounded-2xl focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" id="email" required
+                                   class="w-full px-6 py-4 border border-zinc-300 rounded-2xl focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" rows="6" required
+                                      class="w-full px-6 py-4 border border-zinc-300 rounded-3xl focus:outline-none focus:border-amber-400"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="w-full py-5 bg-[#0a2540] text-white font-semibold rounded-2xl hover:bg-black transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <i class="fa-solid fa-envelope text-2xl text-amber-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Email</p>
+                                    <a href="mailto:info@apartex.com" class="text-zinc-600 hover:text-black">info@apartex.com</a>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i class="fa-solid fa-phone text-2xl text-amber-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Phone</p>
+                                    <a href="tel:+237678049341" class="text-zinc-600 hover:text-black">+237 678 049 341</a>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i class="fa-solid fa-location-dot text-2xl text-amber-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Office</p>
+                                    <p class="text-zinc-600">Douala, Cameroon</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="aspect-video bg-zinc-200 rounded-3xl overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.0!2d9.74!3d4.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDMnMDguMCJOIDnCsDQ0JzI0LjAiRQ!5e0!3m2!1sen!2scm!4v1720000000000" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP PAGE -->
+    <div id="help-page" class="page hidden pt-28 pb-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <h1 class="heading-font text-5xl font-bold mb-4 text-center">How Can We Help?</h1>
+            <p class="text-center text-zinc-600 mb-16">Frequently Asked Questions</p>
+
+            <div class="space-y-6" id="faq-container">
+                <!-- JS populated -->
+            </div>
+
+            <div class="mt-20 bg-white rounded-3xl p-10 shadow">
+                <h3 class="text-2xl font-semibold mb-6">Still Have Questions?</h3>
+                <p class="mb-6">Our support team is available Monday to Saturday, 8am - 6pm.</p>
+                <button onclick="showPage('contact')" 
+                        class="px-8 py-4 border-2 border-[#0a2540] text-[#0a2540] font-medium rounded-2xl hover:bg-[#0a2540] hover:text-white transition-colors">
+                    Talk to Support
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0a2540] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-9 h-9 bg-white rounded-2xl flex items-center justify-center text-[#0a2540] text-3xl font-bold">A</div>
+                    <span class="heading-font text-3xl font-bold">Apartex</span>
+                </div>
+                <p class="text-zinc-400">Premium real estate solutions in Cameroon.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Quick Links</h4>
+                <div class="space-y-2 text-zinc-400">
+                    <p><a href="#" onclick="showPage('properties');return false" class="hover:text-white">Properties</a></p>
+                    <p><a href="#" onclick="showPage('contact');return false" class="hover:text-white">Contact Us</a></p>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Company</h4>
+                <div class="space-y-2 text-zinc-400">
+                    <p><a href="#" onclick="showPage('help');return false" class="hover:text-white">Help Center</a></p>
+                    <p><a href="#" class="hover:text-white">About Us</a></p>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Contact</h4>
+                <p class="text-zinc-400">+237 678 049 341</p>
+                <p class="text-zinc-400">info@apartex.com</p>
+            </div>
+        </div>
+        <div class="text-center text-zinc-500 text-sm mt-16">
+            © 2026 Apartex Real Estate. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(page + '-page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Sample Properties
+        const properties = [
+            {
+                id: 1,
+                title: "Luxury Villa in Bonapriso",
+                price: 450000,
+                location: "Douala, Cameroon",
+                size: "420 m²",
+                img: "https://picsum.photos/id/1015/600/400",
+                type: "sale"
+            },
+            {
+                id: 2,
+                title: "Modern Apartment - Akwa",
+                price: 1250,
+                location: "Douala, Cameroon",
+                size: "135 m²",
+                img: "https://picsum.photos/id/201/600/400",
+                type: "rent"
+            },
+            {
+                id: 3,
+                title: "Family Home with Garden",
+                price: 285000,
+                location: "Yaoundé, Cameroon",
+                size: "310 m²",
+                img: "https://picsum.photos/id/251/600/400",
+                type: "sale"
+            },
+            {
+                id: 4,
+                title: "Penthouse with Sea View",
+                price: 3200,
+                location: "Limbe, Cameroon",
+                size: "180 m²",
+                img: "https://picsum.photos/id/1016/600/400",
+                type: "rent"
+            },
+            {
+                id: 5,
+                title: "Cozy 3-Bedroom House",
+                price: 98000,
+                location: "Buea, Cameroon",
+                size: "220 m²",
+                img: "https://picsum.photos/id/133/600/400",
+                type: "sale"
+            }
+        ];
+
+        function createPropertyCard(property, isFeatured = false) {
+            const card = document.createElement('div');
+            card.className = `property-card bg-white rounded-3xl overflow-hidden border border-zinc-100 ${isFeatured ? '' : ''}`;
+            card.innerHTML = `
+                <div class="relative">
+                    <img src="${property.img}" alt="${property.title}" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded-full text-xs font-semibold shadow">
+                        ${property.type === 'sale' ? 'For Sale' : 'For Rent'}
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-semibold text-xl mb-1">${property.title}</h3>
+                    <p class="text-zinc-500 text-sm">${property.location}</p>
+                    <div class="flex justify-between items-end mt-6">
+                        <div>
+                            <p class="text-3xl font-bold text-[#0a2540]">$${property.price.toLocaleString()}</p>
+                            <p class="text-xs text-zinc-500">${property.type === 'rent' ? '/ month' : ''}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-zinc-500">${property.size}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Populate Featured
+        function populateFeatured() {
+            const container = document.getElementById('featured-grid');
+            container.innerHTML = '';
+            properties.slice(0, 4).forEach(prop => {
+                container.appendChild(createPropertyCard(prop, true));
+            });
+        }
+
+        // Populate All Properties
+        function populateAllProperties() {
+            const container = document.getElementById('all-properties-grid');
+            container.innerHTML = '';
+            properties.forEach(prop => {
+                container.appendChild(createPropertyCard(prop));
+            });
+        }
+
+        function filterProperties(type) {
+            const container = document.getElementById('all-properties-grid');
+            container.innerHTML = '';
+            
+            let filtered = properties;
+            if (type !== 'all') {
+                filtered = properties.filter(p => p.type === type);
+            }
+            
+            filtered.forEach(prop => {
+                container.appendChild(createPropertyCard(prop));
+            });
+        }
+
+        // FAQ Data
+        const faqs = [
+            {
+                q: "How do I book a property viewing?",
+                a: "Simply fill out the contact form or call us directly. Our team will arrange a convenient time within 24 hours."
+            },
+            {
+                q: "What documents are needed for rental?",
+                a: "Valid ID, proof of income, and a guarantor are usually required. We will guide you through the full process."
+            },
+            {
+                q: "Do you offer financing options?",
+                a: "Yes, we partner with several banks and financial institutions to help you secure the best mortgage rates."
+            },
+            {
+                q: "Can I sell my property through Apartex?",
+                a: "Absolutely. We provide full marketing support and expert valuation services for sellers."
+            }
+        ];
+
+        function populateFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = '';
+            
+            faqs.forEach((faq, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white border border-zinc-200 rounded-3xl p-8';
+                div.innerHTML = `
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(this)">
+                        <h4 class="font-semibold text-lg">${faq.q}</h4>
+                        <i class="fa-solid fa-plus text-2xl text-amber-400 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer hidden mt-6 text-zinc-600">${faq.a}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        window.toggleFAQ = function(el) {
+            const answer = el.nextElementSibling;
+            const icon = el.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-45');
+        };
+
+        // Form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been received. We'll get back to you shortly.");
+            this.reset();
+        });
+
+        // Initialize everything
+        function initialize() {
+            populateFeatured();
+            populateAllProperties();
+            populateFAQs();
+            
+            // Show home by default
+            showPage('home');
+            
+            // Mobile menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside (simple version)
+            document.addEventListener('click', function(e) {
+                const menu = document.getElementById('mobile-menu');
+                if (!e.target.closest('#mobile-menu-btn') && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            });
+            
+            // Smooth scroll for header
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                const currentScroll = window.scrollY;
+                
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScroll = currentScroll;
+            });
+        }
+
+        // Run initialization
+        window.onload = initialize;
+    </script>
+</body>
+</html>
